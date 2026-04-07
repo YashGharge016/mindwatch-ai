@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MindWatch AI</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-theme dashboard-body">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+
+    <aside class="sidebar glass-panel">
+        <div class="brand sidebar-brand">
+            <i class="fa-solid fa-brain"></i>
+            MindWatch <span>AI</span>
+        </div>
+        <ul class="sidebar-nav">
+            <li class="active"><a href="#" id="sideOverview"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+            <li><a href="#" id="sideAnalyze"><i class="fa-solid fa-pen-nib"></i> Analyze Text</a></li>
+            <li><a href="#" id="sideHistory"><i class="fa-solid fa-clock-rotate-left"></i> History</a></li>
+            <li><a href="#" id="sideTools"><i class="fa-solid fa-spa"></i> Coping Tools</a></li>
+            <li><a href="#" id="sideAlerts"><i class="fa-solid fa-bell"></i> Alerts</a></li>
+            <li><a href="#" id="sideSettings"><i class="fa-solid fa-gear"></i> Settings</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">U</div>
+                <div class="details">
+                    <span id="userName">User</span>
+                    <span id="userEmail" class="email-text">user@example.com</span>
+                </div>
+            </div>
+            <button id="logoutBtn" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="dashboard-header">
+            <h2 id="pageTitle">Dashboard</h2>
+            <div class="header-actions">
+                <button class="btn btn-outline" id="downloadReportBtn" disabled><i class="fa-solid fa-download"></i> Download Report</button>
+            </div>
+        </header>
+
+        <!-- VIEW: OVERVIEW / ANALYZE -->
+        <div id="viewOverview" class="dashboard-content">
+            <!-- Alert Banner for High Risk -->
+            <div id="riskAlertBanner" class="alert-banner hidden">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <div>
+                    <strong>High Risk Detected:</strong> Our AI analysis indicates potential signs of severe distress. Please consider reaching out to a professional or a hotline.
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <section class="analysis-section glass-panel">
+                <h3><i class="fa-solid fa-robot gradient-icon"></i> New AI Analysis</h3>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+                    <p class="section-desc" style="margin-bottom:0;">Paste your recent social media post, journal entry, or thoughts.</p>
+                    <select id="userDemographic" style="padding:0.5rem; border-radius:5px; background:rgba(0,0,0,0.5); color:white; border:1px solid rgba(255,255,255,0.2);">
+                        <option value="Not Specified">Select Demographic (Optional)</option>
+                        <option value="Student">Student</option>
+                        <option value="Working Professional">Working Professional</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Teenager">Teenager</option>
+                        <option value="Elderly">Elderly</option>
+                    </select>
+                </div>
+                <textarea id="textInput" placeholder="How have you been feeling lately? Paste your thoughts or social media text here..." rows="4"></textarea>
+                <button id="analyzeBtn" class="btn btn-primary shadow-glow">Analyze Text <i class="fa-solid fa-magnifying-glass-chart"></i></button>
+                <div id="loadingIndicator" class="loading hidden">
+                    <div class="spinner"></div><p>Analyzing behavioral patterns and linguistic markers...</p>
+                </div>
+            </section>
+
+            <!-- Results Data Grid -->
+            <div id="resultsArea" class="results-grid hidden">
+                <!-- Metrics -->
+                <div class="metric-card glass-panel">
+                    <div class="metric-header">
+                        <h4>Overall Risk Score</h4>
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="metric-value">
+                        <span id="scoreValue">0</span><span class="metric-max">/100</span>
+                    </div>
+                    <div class="progress-bar metric-progress">
+                        <div id="scoreFill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="metric-card glass-panel">
+                    <div class="metric-header">
+                        <h4>Primary Emotion</h4>
+                        <i class="fa-solid fa-face-smile-plus"></i>
+                    </div>
+                    <div class="metric-value text-value">
+                        <span id="emotionValue">Neutral</span>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="chart-container glass-panel radar-chart-panel">
+                    <h4>Risk Assessment Profile</h4>
+                    <canvas id="riskChart"></canvas>
+                </div>
+
+                <!-- Insights -->
+                <div class="insights-container glass-panel">
+                    <h4>AI Insights</h4>
+                    <ul id="insightsList" class="insights-list">
+                        <!-- Populated dynamically -->
+                    </ul>
+                    
+                    <h4 class="mt-4">Recommendations</h4>
+                    <ul id="recommendationsList" class="recommendations-list">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+            </div>
+        </div> <!-- END VIEW: OVERVIEW -->
+
+        <!-- VIEW: HISTORY -->
+        <div id="viewHistory" class="dashboard-content hidden">
+            <div class="glass-panel">
+                <h3><i class="fa-solid fa-clock-rotate-left gradient-icon"></i> Analysis History</h3>
+                <p class="section-desc">Review your past mental health assessments and track your progress over time.</p>
+                <div class="history-list" id="historyContainer">
+                    <div class="loading"><div class="spinner"></div><p>Loading history...</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: COPING TOOLS -->
+        <div id="viewTools" class="dashboard-content hidden">
+            <div class="glass-panel text-center">
+                <h3><i class="fa-solid fa-leaf gradient-icon"></i> Grounding & Breathing</h3>
+                <p class="section-desc">When you feel overwhelmed, sync your breathing to this visualizer.</p>
+                
+                <div class="breathing-container" style="display:flex; justify-content:center; align-items:center; height:300px; position:relative;">
+                    <div class="breathing-circle"></div>
+                    <div class="breathing-text" id="breathText">Breathe In</div>
+                </div>
+                
+                <div style="margin-top:2rem; display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1rem; text-align:left;">
+                    <div class="glass-card">
+                        <h4><i class="fa-solid fa-hand-holding-heart text-accent"></i> 5-4-3-2-1 Technique</h4>
+                        <p class="mockup-text mt-4">Look for 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, and 1 you can taste.</p>
+                    </div>
+                    <div class="glass-card">
+                        <h4><i class="fa-solid fa-mug-hot text-accent"></i> Temperature Change</h4>
+                        <p class="mockup-text mt-4">Hold an ice cube or splash cold water on your face to physically reset your nervous system.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: ALERTS -->
+        <div id="viewAlerts" class="dashboard-content hidden">
+            <div class="glass-panel">
+                <h3><i class="fa-solid fa-bell gradient-icon"></i> Notification Settings</h3>
+                <p class="section-desc">Configure how you want to be notified when high stress or risk parameters are detected.</p>
+                
+                <div style="margin-top:2rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:1.5rem; background:rgba(0,0,0,0.2); border-radius:8px; margin-bottom:1rem;">
+                        <div>
+                            <h4>High Risk Email Alerts</h4>
+                            <span class="section-desc">Receive an email immediately if risk score exceeds 70/100.</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="alertToggleEmail" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:1.5rem; background:rgba(0,0,0,0.2); border-radius:8px;">
+                        <div>
+                            <h4>Weekly Summary</h4>
+                            <span class="section-desc">A weekly digest of your mental health trends and AI insights.</span>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="alertToggleWeekly">
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+                <button class="btn btn-primary mt-4" id="saveAlertsBtn">Save Preferences</button>
+            </div>
+        </div>
+
+        <!-- VIEW: SETTINGS -->
+        <div id="viewSettings" class="dashboard-content hidden">
+            <div class="glass-panel">
+                <h3><i class="fa-solid fa-gear gradient-icon"></i> Account Settings</h3>
+                <p class="section-desc">Manage your personal profile and application preferences.</p>
+                
+                <form class="auth-form" id="settingsForm" style="max-width: 500px; margin-top:2rem;">
+                    <div class="input-group">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="settingsName" placeholder="Display Name">
+                    </div>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem;">
+                        <span>Data Privacy:</span>
+                        <button type="button" class="btn btn-outline" id="clearDataBtn"><i class="fa-solid fa-trash"></i> Delete All My Data</button>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full shadow-glow mt-4">Update Profile</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <script type="module" src="/js/firebase-config.js"></script>
+    <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

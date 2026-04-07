@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWatch AI - Mental Health Analysis</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="brand">
+                <i class="fa-solid fa-brain"></i>
+                MindWatch <span>AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <button class="btn btn-primary" id="navLoginBtn">Access Platform</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero container">
+            <div class="hero-content">
+                <div class="tagline">Premium Mental Health Analysis</div>
+                <h1>Empowering wellness through <span class="gradient-text">predictive AI</span></h1>
+                <p>Detect early signs of depression, anxiety, and stress by analyzing social media activity. Secure, private, and highly accurate.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg shine-effect" id="heroStartBtn">Get Started</button>
+                    <button class="btn btn-outline btn-lg" id="learnMoreBtn">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card mockup-card">
+                    <div class="mockup-header">
+                        <div class="dot red"></div>
+                        <div class="dot yellow"></div>
+                        <div class="dot green"></div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="pulse-ring">
+                            <i class="fa-solid fa-shield-halved fa-3x gradient-icon"></i>
+                        </div>
+                        <h3>AI Analysis Active</h3>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                        <p class="mockup-text">Scanning for behavioral patterns...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Showcase -->
+        <section id="features" class="container" style="padding: 6rem 2rem; text-align: center;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 3rem;">Why choose <span class="gradient-text">MindWatch AI?</span></h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div class="glass-card">
+                    <i class="fa-solid fa-bolt fa-2x gradient-icon" style="margin-bottom: 1rem;"></i>
+                    <h3>Instant Analysis</h3>
+                    <p class="mockup-text mt-4">Powered by Meta's Llama 3 on Groq logic, we deliver millisecond latency so you get help right when you need it.</p>
+                </div>
+                <div class="glass-card">
+                    <i class="fa-solid fa-lock fa-2x gradient-icon" style="margin-bottom: 1rem;"></i>
+                    <h3>Private & Secure</h3>
+                    <p class="mockup-text mt-4">Cloud-agnostic, with real-time Firebase authentication. Your journals and text belong only to you.</p>
+                </div>
+                <div class="glass-card" id="about">
+                    <i class="fa-solid fa-chart-line fa-2x gradient-icon" style="margin-bottom: 1rem;"></i>
+                    <h3>Clinical Visualizations</h3>
+                    <p class="mockup-text mt-4">We synthesize complex AI arrays into beautiful, actionable Chart.js graphs mapping out anxiety and stress flows.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auth Modal -->
+        <div class="modal-overlay" id="authModal">
+            <div class="glass-card modal-content">
+                <button class="close-modal" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tabLogin">Login</button>
+                    <button class="auth-tab" id="tabSignup">Sign Up</button>
+                </div>
+                
+                <form id="authForm" class="auth-form">
+                    <div class="input-group">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <p class="error-text" id="authError"></p>
+                    <button type="submit" class="btn btn-primary btn-full shadow-glow" id="authSubmitBtn">Login</button>
+                </form>
+                
+                <div class="divider"><span>OR</span></div>
+                
+                <button class="btn btn-google btn-full" id="googleAuthBtn">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google">
+                    Continue with Google
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="/js/firebase-config.js"></script>
+    <script type="module" src="/js/auth.js"></script>
+    <script>
+        // UI Interactions
+        document.getElementById('navLoginBtn').addEventListener('click', () => {
+            document.getElementById('authModal').classList.add('active');
+        });
+        document.getElementById('heroStartBtn').addEventListener('click', () => {
+            document.getElementById('authModal').classList.add('active');
+        });
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('authModal').classList.remove('active');
+        });
+        document.getElementById('learnMoreBtn').addEventListener('click', () => {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        const tabLogin = document.getElementById('tabLogin');
+        const tabSignup = document.getElementById('tabSignup');
+        const authSubmitBtn = document.getElementById('authSubmitBtn');
+        const authForm = document.getElementById('authForm');
+        
+        tabSignup.addEventListener('click', () => {
+            tabSignup.classList.add('active');
+            tabLogin.classList.remove('active');
+            authSubmitBtn.textContent = 'Sign Up';
+            // Set form data attribute to know mode
+            authForm.setAttribute('data-mode', 'signup');
+        });
+        
+        tabLogin.addEventListener('click', () => {
+            tabLogin.classList.add('active');
+            tabSignup.classList.remove('active');
+            authSubmitBtn.textContent = 'Login';
+            authForm.setAttribute('data-mode', 'login');
+        });
+
+        authForm.setAttribute('data-mode', 'login');
+    </script>
+</body>
+</html>

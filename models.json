@@ -1,0 +1,20 @@
+[
+  "llama-3.1-8b-instant",
+  "moonshotai/kimi-k2-instruct-0905",
+  "meta-llama/llama-prompt-guard-2-22m",
+  "whisper-large-v3",
+  "qwen/qwen3-32b",
+  "moonshotai/kimi-k2-instruct",
+  "allam-2-7b",
+  "canopylabs/orpheus-arabic-saudi",
+  "openai/gpt-oss-20b",
+  "meta-llama/llama-prompt-guard-2-86m",
+  "groq/compound-mini",
+  "meta-llama/llama-4-scout-17b-16e-instruct",
+  "canopylabs/orpheus-v1-english",
+  "groq/compound",
+  "llama-3.3-70b-versatile",
+  "whisper-large-v3-turbo",
+  "openai/gpt-oss-safeguard-20b",
+  "openai/gpt-oss-120b"
+]
